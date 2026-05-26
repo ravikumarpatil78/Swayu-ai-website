@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swayu — Smart Indian Food Intelligence | Health by Wisdom</title>
+  <meta name="description" content="8,500+ Indian foods scored for YOUR body type. 27 wellness goals. AI coaching powered by Ayurvedic intelligence. The nutrition companion built for India's diverse food culture.">
+  <meta property="og:title" content="Swayu — Your Food. Your Body Type. Finally Understood.">
+  <meta property="og:description" content="8,636 Indian foods scored for your unique body energy. 27 wellness goals. Daily guidance that actually knows you.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://swayu.ai">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="images/logo.png" alt="Swayu Logo">
+      <div class="nav-logo-text">
+        <strong>Swayu</strong>
+        <span>Health by Wisdom</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#films">Films</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#food-demo">How It Works</a></li>
+      <li><a href="#body-types">Body Types</a></li>
+      <li><a href="#kits">Wellness Kits</a></li>
+      <li><a href="quiz.html" class="btn-primary nav-cta">Take the Quiz</a></li>
+    </ul>
+    <button class="nav-mobile" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu">
+      <i data-lucide="menu" style="width:24px;height:24px;color:var(--teal-800)"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="section-tag">Personalised Food Intelligence</div>
+      <h1 class="hero-title">Your food.<br>Your body type.<br><span>Finally understood.</span></h1>
+      <p class="hero-description">8,500+ Indian foods scored for your unique body energy. 27 wellness goals. Daily guidance powered by Ayurvedic intelligence and modern data science.</p>
+      <div class="hero-buttons">
+        <a href="quiz.html" class="btn-primary">
+          <i data-lucide="sparkles" style="width:18px;height:18px"></i>
+          Discover Your Body Type
+        </a>
+        <a href="#" class="btn-store" aria-label="Download on Google Play">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" height="48">
+        </a>
+        <a href="#" class="btn-store" aria-label="Download on App Store">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store" height="48">
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="number">8,500+</div>
+          <div class="label">Indian Foods</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">27</div>
+          <div class="label">Wellness Goals</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">600+</div>
+          <div class="label">Ayurvedic Herbs</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">6</div>
+          <div class="label">Health Metrics</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <img src="images/dashboard.jpg" alt="Swayu Dashboard showing Nourish, Goals, Hydrate, Breathe modules">
+      </div>
+      <div class="phone-mockup-2">
+        <img src="images/drbodhi.jpg" alt="Dr. Bodhi AI Coach — season-aware Ayurvedic guidance">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BRAND FILMS ===== -->
+<section class="brand-films" id="films">
+  <div class="container">
+    <div class="films-header animate-on-scroll">
+      <div class="section-tag">Experience Swayu</div>
+      <h2 class="section-title">Your rhythm. Remembered.</h2>
+      <p class="section-subtitle">Two films about returning to yourself — from the noise of modern life to the quiet wisdom your body already carries.</p>
+    </div>
+
+    <div class="films-grid">
+      <!-- Brand Anthem -->
+      <div class="film-card animate-on-scroll" id="film-anthem">
+        <div class="film-video-wrap">
+          <video 
+            id="video-anthem"
+            class="film-video" 
+            poster="videos/anthem-poster.jpg"
+            preload="metadata"
+            playsinline
+          >
+            <source src="videos/swayu-brand-anthem.mp4" type="video/mp4">
+          </video>
+          <div class="film-overlay" id="overlay-anthem" onclick="toggleFilm('anthem')">
+            <div class="film-play-ring">
+              <svg class="film-play-icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <polygon points="10,6 24,14 10,22" fill="white"/>
+              </svg>
+              <svg class="film-pause-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" style="display:none">
+                <rect x="8" y="6" width="4" height="16" rx="1" fill="white"/>
+                <rect x="16" y="6" width="4" height="16" rx="1" fill="white"/>
+              </svg>
+            </div>
+          </div>
+          <div class="film-progress-track">
+            <div class="film-progress-fill" id="progress-anthem"></div>
+          </div>
+          <button class="film-sound-btn" id="sound-anthem" onclick="toggleSound('anthem')" aria-label="Toggle sound">
+            <svg class="sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <svg class="sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+        </div>
+        <div class="film-info">
+          <div class="film-badge">Brand Anthem</div>
+          <h3>You're Not Lazy. You're Overloaded.</h3>
+          <p>Different bodies need different foods. Your mom's food — now backed by science. That craving? Your body's intelligence speaking.</p>
+          <div class="film-meta">
+            <span><i data-lucide="clock" style="width:14px;height:14px"></i> 0:40</span>
+            <span class="film-meta-dot">&middot;</span>
+            <span><i data-lucide="mic" style="width:14px;height:14px"></i> Narrated</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calm Film -->
+      <div class="film-card animate-on-scroll" id="film-calm">
+        <div class="film-video-wrap">
+          <video 
+            id="video-calm"
+            class="film-video" 
+            poster="videos/calm-poster.jpg"
+            preload="metadata"
+            playsinline
+          >
+            <source src="videos/swayu-calm-film.mp4" type="video/mp4">
+          </video>
+          <div class="film-overlay" id="overlay-calm" onclick="toggleFilm('calm')">
+            <div class="film-play-ring">
+              <svg class="film-play-icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <polygon points="10,6 24,14 10,22" fill="white"/>
+              </svg>
+              <svg class="film-pause-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" style="display:none">
+                <rect x="8" y="6" width="4" height="16" rx="1" fill="white"/>
+                <rect x="16" y="6" width="4" height="16" rx="1" fill="white"/>
+              </svg>
+            </div>
+          </div>
+          <div class="film-progress-track">
+            <div class="film-progress-fill" id="progress-calm"></div>
+          </div>
+          <button class="film-sound-btn" id="sound-calm" onclick="toggleSound('calm')" aria-label="Toggle sound">
+            <svg class="sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <svg class="sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+        </div>
+        <div class="film-info">
+          <div class="film-badge calm-badge">Calm Film</div>
+          <h3>You Don't Need More Discipline. You Need Gentleness.</h3>
+          <p>A nervous system reset — from digital overwhelm to warmth, breath, and the quiet rituals that bring you home.</p>
+          <div class="film-meta">
+            <span><i data-lucide="clock" style="width:14px;height:14px"></i> 0:40</span>
+            <span class="film-meta-dot">&middot;</span>
+            <span><i data-lucide="music" style="width:14px;height:14px"></i> Bansuri + Narration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-header animate-on-scroll">
+      <div class="section-tag">Core Features</div>
+      <h2 class="section-title">Built for the way India eats</h2>
+      <p class="section-subtitle">Every feature designed for Indian food, Indian bodies, Indian wisdom — not a Western calorie counter wearing an Indian mask.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i data-lucide="search" style="width:24px;height:24px"></i></div>
+        <h3>RasaSutra Food Intelligence</h3>
+        <p>8,500+ Indian foods with dosha compatibility — from dal makhani to pani puri. Hindi names, regional categories, 31 nutritional columns per food.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i data-lucide="leaf" style="width:24px;height:24px"></i></div>
+        <h3>Dr. Bodhi AI Coach</h3>
+        <p>Season-aware Ayurvedic guidance that knows your body type and goals. Ask "What should I eat?" and get answers that actually understand your body.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i data-lucide="target" style="width:24px;height:24px"></i></div>
+        <h3>27 Wellness Goals</h3>
+        <p>From sleep to skin to stress — 21-day guided journeys with daily micro-tasks. Weight management, PCOS support, gut health, and 24 more.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i data-lucide="droplets" style="width:24px;height:24px"></i></div>
+        <h3>Jala Sutra Hydration</h3>
+        <p>Dosha-aware water tracking with Bodhi's seasonal wisdom. "Grishma demands more water" — your hydration advice changes with India's seasons.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i data-lucide="heart-pulse" style="width:24px;height:24px"></i></div>
+        <h3>Nadi Pariksha &amp; Calm Score</h3>
+        <p>Phone-based pulse analysis with vitality tracking. Calm Score 0–100, stress vs recovery trends, and guided Pranayama breathing sessions.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i data-lucide="bar-chart-3" style="width:24px;height:24px"></i></div>
+        <h3>Rhythm Dashboard</h3>
+        <p>Calories, steps, sleep, heart rate, SpO2 — your body's weekly story. Macro balance donut, protein tracking, and movement energy insights.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOD DEMO ===== -->
+<section class="food-demo" id="food-demo">
+  <div class="container food-demo-inner">
+    <div class="animate-on-scroll">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">See what your food really does</h2>
+      <p class="section-subtitle">Every meal gets a Bodhi insight — not just calories, but what your food means for YOUR body type. Cauliflower is cooling. Biryani's spices are digestive allies. Your grandmother knew this. Now Swayu does too.</p>
+      <div class="food-stats">
+        <div class="food-stat"><span>8,500+</span> Indian Foods</div>
+        <div class="food-stat"><span>600+</span> Ayurvedic Herbs</div>
+        <div class="food-stat"><span>27</span> Wellness Goals</div>
+        <div class="food-stat"><span>3</span> Body Energy Types</div>
+      </div>
+    </div>
+    <div class="food-demo-phone animate-on-scroll">
+      <div class="phone-mockup">
+        <img src="images/meals.jpg" alt="Today's Meals — Gobi Paratha, Dahi, Biryani with Bodhi insights">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BODY TYPES ===== -->
+<section class="body-types" id="body-types">
+  <div class="container">
+    <div class="body-types-header animate-on-scroll">
+      <div class="section-tag">Prakriti Assessment</div>
+      <h2 class="section-title">Which body energy are you?</h2>
+      <p class="section-subtitle">A 2-minute assessment reveals your unique constitution. Every food recommendation, every goal journey, every insight is then personalized to YOU.</p>
+    </div>
+    <div class="body-types-grid">
+      <div class="body-type-card animate-on-scroll">
+        <div class="body-type-accent vata"></div>
+        <div class="body-type-img" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80')"></div>
+        <div class="body-type-content">
+          <h3>Light &amp; Active</h3>
+          <div class="sanskrit">Vata — Air &amp; Space Energy</div>
+          <p>Creative. Quick-thinking. Always in motion. You thrive with grounding, warming foods that settle your energy and bring calm to your brilliant mind.</p>
+        </div>
+      </div>
+      <div class="body-type-card animate-on-scroll">
+        <div class="body-type-accent pitta"></div>
+        <div class="body-type-img" style="background-image: url('https://images.unsplash.com/photo-1468245856972-a0333f3f8293?w=600&q=80')"></div>
+        <div class="body-type-content">
+          <h3>Focused &amp; Driven</h3>
+          <div class="sanskrit">Pitta — Fire &amp; Water Energy</div>
+          <p>Sharp mind. Strong digestion. Natural leader. You run warm — cooling foods are your superpower. Channel your fire without burning out.</p>
+        </div>
+      </div>
+      <div class="body-type-card animate-on-scroll">
+        <div class="body-type-accent kapha"></div>
+        <div class="body-type-img" style="background-image: url('https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=600&q=80')"></div>
+        <div class="body-type-content">
+          <h3>Steady &amp; Strong</h3>
+          <div class="sanskrit">Kapha — Earth &amp; Water Energy</div>
+          <p>Reliable. Deep-rooted. Resilient. You shine brightest with light, stimulating foods that spark your inner fire and keep your energy flowing.</p>
+        </div>
+      </div>
+    </div>
+    <div class="body-types-cta animate-on-scroll">
+      <a href="quiz.html" class="btn-primary" style="font-size:1.1rem;padding:16px 40px;">
+        <i data-lucide="sparkles" style="width:20px;height:20px"></i>
+        Discover yours in 2 minutes
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APP SHOWCASE ===== -->
+<section class="app-showcase" id="showcase">
+  <div class="container">
+    <div class="showcase-header animate-on-scroll">
+      <div class="section-tag">Inside The App</div>
+      <h2 class="section-title">Every screen, designed to understand you</h2>
+      <p class="section-subtitle">No dark patterns. No fear-based language. No red alerts. Just warm, intelligent guidance that feels like a wise friend.</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-item animate-on-scroll">
+        <div class="showcase-phone"><img src="images/hydration.jpg" alt="Jala Sutra — dosha-aware hydration tracking"></div>
+        <h4>Jala Sutra</h4>
+        <p>Seasonal hydration wisdom</p>
+      </div>
+      <div class="showcase-item animate-on-scroll">
+        <div class="showcase-phone"><img src="images/rhythm.jpg" alt="Rhythm Dashboard — calories, steps, sleep trends"></div>
+        <h4>Your Rhythm</h4>
+        <p>Body analytics at a glance</p>
+      </div>
+      <div class="showcase-item animate-on-scroll">
+        <div class="showcase-phone"><img src="images/breathe.jpg" alt="Breathe — Calm Score, Pranayama, vitality trends"></div>
+        <h4>Breathe &amp; Calm</h4>
+        <p>Pulse analysis &amp; pranayama</p>
+      </div>
+      <div class="showcase-item animate-on-scroll">
+        <div class="showcase-phone"><img src="images/weekly.jpg" alt="Weekly Summary — tasks, scans, health metrics"></div>
+        <h4>Your Week</h4>
+        <p>Health metrics &amp; progress</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GOALS ===== -->
+<section class="goals" id="goals">
+  <div class="container">
+    <div class="goals-header animate-on-scroll">
+      <div class="section-tag">27 Wellness Goals</div>
+      <h2 class="section-title">Find your goal. We'll guide the journey.</h2>
+      <p class="section-subtitle">21-day guided journeys with daily micro-tasks, personalised food lists, and Bodhi coaching — all matched to your body type.</p>
+    </div>
+    <div class="goals-categories">
+      <div class="goals-column animate-on-scroll">
+        <h3><i data-lucide="heart" style="width:18px;height:18px;color:var(--coral)"></i> For Her</h3>
+        <div class="goal-pills">
+          <span class="goal-pill">PCOS Support</span>
+          <span class="goal-pill">Hormonal Balance</span>
+          <span class="goal-pill">Prenatal Nutrition</span>
+          <span class="goal-pill">Postnatal Recovery</span>
+          <span class="goal-pill">Menopause Wellness</span>
+          <span class="goal-pill">Fertility Support</span>
+          <span class="goal-pill">Skin &amp; Glow</span>
+          <span class="goal-pill">Hair Health</span>
+        </div>
+      </div>
+      <div class="goals-column animate-on-scroll">
+        <h3><i data-lucide="zap" style="width:18px;height:18px;color:var(--amber-600)"></i> For Him</h3>
+        <div class="goal-pills">
+          <span class="goal-pill">Muscle Building</span>
+          <span class="goal-pill">Weight Management</span>
+          <span class="goal-pill">Energy &amp; Stamina</span>
+          <span class="goal-pill">Heart Health</span>
+          <span class="goal-pill">Blood Sugar Control</span>
+          <span class="goal-pill">Cholesterol Care</span>
+          <span class="goal-pill">Liver Wellness</span>
+          <span class="goal-pill">Thyroid Support</span>
+        </div>
+      </div>
+      <div class="goals-column animate-on-scroll">
+        <h3><i data-lucide="users" style="width:18px;height:18px;color:var(--teal-800)"></i> For Everyone</h3>
+        <div class="goal-pills">
+          <span class="goal-pill">Better Sleep</span>
+          <span class="goal-pill">Stress &amp; Calm</span>
+          <span class="goal-pill">Gut Health</span>
+          <span class="goal-pill">Immunity Boost</span>
+          <span class="goal-pill">Brain &amp; Focus</span>
+          <span class="goal-pill">Joint &amp; Bone</span>
+          <span class="goal-pill">Eye Health</span>
+          <span class="goal-pill">Anti-Aging</span>
+          <span class="goal-pill">Kidney Wellness</span>
+          <span class="goal-pill">Lung Health</span>
+          <span class="goal-pill">Blood Pressure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KITS ===== -->
+<section class="kits" id="kits">
+  <div class="container">
+    <div class="kits-header animate-on-scroll">
+      <div class="section-tag">Wellness Kits</div>
+      <h2 class="section-title">Your wellness goal, delivered to your doorstep</h2>
+      <p class="section-subtitle">Premium magnetic-closure boxes with Kansa wands, Gua Sha stones, Kumkumadi oils, and Ayurvedic herbs — matched to your body type and goals. App-connected via QR. Monthly refills.</p>
+    </div>
+    <div class="kits-image animate-on-scroll">
+      <img src="images/swayu-kits.png" alt="Swayu Premium Wellness Kits — Deep Sleep, Stress Resilience, Skin Vitality" loading="lazy">
+    </div>
+    <div class="kits-grid">
+      <div class="kit-card">
+        <div class="kit-icon">&#9790;</div>
+        <h3>Deep Sleep Kit</h3>
+        <div class="kit-price">Starting at &#8377;1,799</div>
+        <p>Kansa wand, foot massage oil, Ashwagandha capsules, Jatamansi herb sachets — your nightly restoration ritual.</p>
+      </div>
+      <div class="kit-card">
+        <div class="kit-icon">&#9752;</div>
+        <h3>Stress Resilience Kit</h3>
+        <div class="kit-price">Starting at &#8377;1,999</div>
+        <p>Jade Gua Sha roller, Brahmi capsules, Tulsi adaptogenic tea, essential oil roller — recover better, not less.</p>
+      </div>
+      <div class="kit-card">
+        <div class="kit-icon">&#10024;</div>
+        <h3>Skin Vitality Kit</h3>
+        <div class="kit-price">Starting at &#8377;2,499</div>
+        <p>Rose quartz Gua Sha, Kumkumadi Tailam oil, Manjistha capsules, turmeric face mask — radiance from within.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON ===== -->
+<section class="comparison" id="comparison">
+  <div class="container">
+    <div class="comparison-header animate-on-scroll">
+      <div class="section-tag">Why Swayu</div>
+      <h2 class="section-title">What makes Swayu different</h2>
+      <p class="section-subtitle">Built from the ground up for Indian food, Indian bodies, and Indian wisdom.</p>
+    </div>
+    <div class="animate-on-scroll">
+      <div class="comparison-table-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>HealthifyMe</th>
+            <th>Cult.fit</th>
+            <th>MyFitnessPal</th>
+            <th class="swayu-col">Swayu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Indian food database (8,500+ foods)</td>
+            <td><span class="check">&#x2713;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="check">&#x2713;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+          <tr>
+            <td>Body type personalisation (Prakriti)</td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+          <tr>
+            <td>Food combination warnings (Viruddha Ahara)</td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+          <tr>
+            <td>Seasonal food intelligence (Ritucharya)</td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+          <tr>
+            <td>Physical wellness kits</td>
+            <td><span class="check">&#x2713;</span></td>
+            <td><span class="check">&#x2713;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+          <tr>
+            <td>Goal-based guided journeys</td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+          <tr>
+            <td>AI wellness coaching</td>
+            <td><span class="check">&#x2713;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+          <tr>
+            <td>No fear-based language guaranteed</td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td class="swayu-col"><span class="check">&#x2713;</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(255,255,255,0.1);color:var(--teal-500)">Begin Your Journey</div>
+    <h2 class="section-title">Your body has been waiting for you to listen</h2>
+    <p class="section-subtitle">Start with a 2-minute body type assessment. It's free. It's personal. It changes the way you see food forever.</p>
+    <div class="cta-buttons">
+      <a href="quiz.html" class="btn-white">
+        <i data-lucide="sparkles" style="width:18px;height:18px"></i>
+        Discover Your Body Type
+      </a>
+      <a href="#" class="btn-ghost btn-store-footer" aria-label="Download on Google Play">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" height="44" style="filter:brightness(10)">
+      </a>
+      <a href="#" class="btn-ghost btn-store-footer" aria-label="Download on App Store">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store" height="44" style="filter:brightness(10)">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:8px">
+          <img src="images/logo.png" alt="Swayu" style="height:40px;filter:brightness(10)">
+          <div class="nav-logo-text">
+            <strong>Swayu</strong>
+            <span>Health by Wisdom</span>
+          </div>
+        </a>
+        <p>Where ancient wisdom meets modern science. India's first goal-based personalised wellness intelligence platform.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#food-demo">How It Works</a>
+        <a href="#body-types">Body Types</a>
+        <a href="#kits">Wellness Kits</a>
+        <a href="#comparison">Compare</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="mailto:ravi@swayu.ai">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter / X</a>
+        <a href="mailto:ravi@swayu.ai">ravi@swayu.ai</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Swayu Wellness. Made with care in Bengaluru, India.</span>
+      <span>Built on 5,000 years of wisdom &amp; 61,997 lines of code.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll animation observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// Initialize Lucide icons
+lucide.createIcons();
+</script>
+
+<!-- Brand Films Video Player -->
+<script>
+function toggleFilm(id) {
+  const video = document.getElementById('video-' + id);
+  const overlay = document.getElementById('overlay-' + id);
+  const playIcon = overlay.querySelector('.film-play-icon');
+  const pauseIcon = overlay.querySelector('.film-pause-icon');
+  const progressBar = document.getElementById('progress-' + id);
+
+  if (video.paused) {
+    ['anthem', 'calm'].forEach(otherId => {
+      if (otherId !== id) {
+        const ov = document.getElementById('video-' + otherId);
+        if (ov && !ov.paused) {
+          ov.pause();
+          const oo = document.getElementById('overlay-' + otherId);
+          oo.querySelector('.film-play-icon').style.display = '';
+          oo.querySelector('.film-pause-icon').style.display = 'none';
+          oo.classList.remove('playing');
+        }
+      }
+    });
+    video.play();
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = '';
+    overlay.classList.add('playing');
+    video.ontimeupdate = () => {
+      if (progressBar && video.duration) {
+        progressBar.style.width = (video.currentTime / video.duration * 100) + '%';
+      }
+    };
+    video.onended = () => {
+      playIcon.style.display = '';
+      pauseIcon.style.display = 'none';
+      overlay.classList.remove('playing');
+      progressBar.style.width = '0%';
+    };
+  } else {
+    video.pause();
+    playIcon.style.display = '';
+    pauseIcon.style.display = 'none';
+    overlay.classList.remove('playing');
+  }
+}
+
+function toggleSound(id) {
+  const video = document.getElementById('video-' + id);
+  const btn = document.getElementById('sound-' + id);
+  video.muted = !video.muted;
+  btn.querySelector('.sound-off').style.display = video.muted ? '' : 'none';
+  btn.querySelector('.sound-on').style.display = video.muted ? 'none' : '';
+}
+</script>
+
+</body>
+</html>
