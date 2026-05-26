@@ -105,8 +105,9 @@
             id="video-anthem"
             class="film-video" 
             poster="videos/anthem-poster.jpg"
-            preload="metadata"
+            preload="auto"
             playsinline
+            muted
           >
             <source src="videos/swayu-brand-anthem.mp4" type="video/mp4">
           </video>
@@ -155,8 +156,9 @@
             id="video-calm"
             class="film-video" 
             poster="videos/calm-poster.jpg"
-            preload="metadata"
+            preload="auto"
             playsinline
+            muted
           >
             <source src="videos/swayu-calm-film.mp4" type="video/mp4">
           </video>
@@ -622,28 +624,50 @@ function toggleFilm(id) {
   const progressBar = document.getElementById('progress-' + id);
 
   if (video.paused) {
+    // Pause any other playing video
     ['anthem', 'calm'].forEach(otherId => {
       if (otherId !== id) {
-        const ov = document.getElementById('video-' + otherId);
-        if (ov && !ov.paused) {
-          ov.pause();
-          const oo = document.getElementById('overlay-' + otherId);
-          oo.querySelector('.film-play-icon').style.display = '';
-          oo.querySelector('.film-pause-icon').style.display = 'none';
-          oo.classList.remove('playing');
+        const otherVideo = document.getElementById('video-' + otherId);
+        if (otherVideo && !otherVideo.paused) {
+          otherVideo.pause();
+          const otherOverlay = document.getElementById('overlay-' + otherId);
+          otherOverlay.querySelector('.film-play-icon').style.display = '';
+          otherOverlay.querySelector('.film-pause-icon').style.display = 'none';
+          otherOverlay.classList.remove('playing');
         }
       }
     });
-    video.play();
-    playIcon.style.display = 'none';
-    pauseIcon.style.display = '';
-    overlay.classList.add('playing');
-    video.ontimeupdate = () => {
+
+    // Play with proper error handling
+    var playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.then(function() {
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = '';
+        overlay.classList.add('playing');
+      }).catch(function(error) {
+        console.log('Play blocked, trying muted:', error);
+        video.muted = true;
+        video.play().then(function() {
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = '';
+          overlay.classList.add('playing');
+          // Update sound button to show muted state
+          var btn = document.getElementById('sound-' + id);
+          if (btn) {
+            btn.querySelector('.sound-off').style.display = '';
+            btn.querySelector('.sound-on').style.display = 'none';
+          }
+        });
+      });
+    }
+
+    video.ontimeupdate = function() {
       if (progressBar && video.duration) {
         progressBar.style.width = (video.currentTime / video.duration * 100) + '%';
       }
     };
-    video.onended = () => {
+    video.onended = function() {
       playIcon.style.display = '';
       pauseIcon.style.display = 'none';
       overlay.classList.remove('playing');
@@ -664,6 +688,22 @@ function toggleSound(id) {
   btn.querySelector('.sound-off').style.display = video.muted ? '' : 'none';
   btn.querySelector('.sound-on').style.display = video.muted ? 'none' : '';
 }
+
+// Ensure videos are loaded and ready
+document.addEventListener('DOMContentLoaded', function() {
+  ['anthem', 'calm'].forEach(function(id) {
+    var video = document.getElementById('video-' + id);
+    if (video) {
+      video.load();
+      // Show sound-on icon since videos start muted
+      var btn = document.getElementById('sound-' + id);
+      if (btn) {
+        btn.querySelector('.sound-off').style.display = '';
+        btn.querySelector('.sound-on').style.display = 'none';
+      }
+    }
+  });
+});
 </script>
 
 </body>
